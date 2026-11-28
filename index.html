@@ -1006,13 +1006,30 @@ function openDiscountModal() {
   var typeEl = m.root.querySelector('#dcType');
   var valEl = m.root.querySelector('#dcValue');
   typeEl.value = S.discount.type;
+  var previewEl = m.root.querySelector('#dcPreview');
+  function refreshPreview() {
+    if (!previewEl) return;
+    var t = typeEl.value;
+    var v = Number(valEl.value) || 0;
+    var base = cartSubtotal();
+    var amt = 0;
+    if (v > 0) amt = t === '%' ? Math.round(base * v / 100) : Math.round(v);
+    if (amt > base) amt = base;
+    if (amt < 0) amt = 0;
+    previewEl.textContent = won(base - amt);
+  }
+  typeEl.onchange = refreshPreview;
+  valEl.oninput = refreshPreview;
+  valEl.onchange = refreshPreview;
   Array.prototype.forEach.call(m.root.querySelectorAll('[data-pct]'), function (b) {
     b.onclick = function () {
       var p = Number(b.getAttribute('data-pct'));
       if (p === 0) { typeEl.value = '원'; valEl.value = 0; }
       else { typeEl.value = '%'; valEl.value = p; }
+      refreshPreview();
     };
   });
+  refreshPreview();
 }
 /* ---------- 모달 ---------- */
 function openModal(opt) {
