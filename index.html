@@ -1753,7 +1753,7 @@ function openDayClose() {
     body: body,
     buttons: [
       { label: '닫기', onClick: function (close) { close(); } },
-      { label: '마감 저장', cls: 'primary', onClick: function (close) { save(); } }
+      { label: '마감 저장', cls: 'primary', onClick: function (close) { save(close); } }
     ]
   });
 
@@ -1774,7 +1774,7 @@ function openDayClose() {
   m.root.querySelector('#clCounted').addEventListener('input', refresh);
   refresh();
 
-  function save() {
+  function save(close) {
     api('savedayclose', {
       date: m.root.querySelector('#clDate').value,
       opening: Number(m.root.querySelector('#clOpening').value) || 0,
@@ -1782,6 +1782,7 @@ function openDayClose() {
       note: m.root.querySelector('#clNote').value
     }).then(function (res) {
       if (!res.ok) { toast(res.error || '마감을 저장하지 못했습니다.', 'err'); return; }
+      if (close) close();
       toast('마감을 저장했습니다 · ' + res.close.date, 'ok');
       loadSettle();
       showCloseResult(res.close);
