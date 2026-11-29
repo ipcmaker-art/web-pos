@@ -103,8 +103,8 @@
   .searchbar input:focus{outline:none;border-color:#C9B49C;box-shadow:0 0 0 3px rgba(192,138,78,.12)}
   .menu-grid{flex:1;min-height:0;overflow:auto;display:grid;gap:12px;
     grid-template-columns:repeat(auto-fill,minmax(164px,1fr));align-content:start;padding:2px 2px 10px}
-  .menu-btn{position:relative;background:#fff;border:1px solid #EDE3D8;border-radius:16px;padding:14px 15px;
-    min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;
+  .menu-btn{position:relative;background:#fff;border:1px solid #EDE3D8;border-radius:16px;padding:15px;
+    min-height:88px;display:flex;flex-direction:column;justify-content:center;gap:7px;text-align:left;
     box-shadow:var(--shadow);cursor:pointer;transition:transform .06s ease,box-shadow .14s ease;overflow:hidden}
   .menu-btn .strip{position:absolute;left:0;top:0;bottom:0;width:4px}
   .menu-btn:hover{box-shadow:0 2px 4px rgba(74,53,37,.06),0 10px 24px rgba(74,53,37,.09)}
@@ -228,6 +228,7 @@
   .kpi .v{font-size:24px;font-weight:800;letter-spacing:-.6px;color:#3E2B1E}
   .kpi.accent{background:linear-gradient(160deg,#5C4130,#3E2B1E);border:0;color:#FFF8EE}
   .kpi.accent .t{color:#D9C0A4}
+  .kpi.accent .v{color:#FFF8EE}
   .kpi.warn .v{color:var(--danger)}
   .two-col{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
   .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
@@ -354,7 +355,7 @@
 <!-- ================= 로그인 ================= -->
 <div id="loginView" class="login-wrap">
   <div class="login-card">
-    <div class="login-brand" id="loginBrand">☕ 카페·식당용 POS
+    <div class="login-brand" id="loginBrand">☕ 우리 카페 POS
       <small>매장 비밀번호를 입력해 주세요</small>
     </div>
     <input id="loginPw" class="login-pw" type="password" inputmode="text" autocomplete="current-password" placeholder="••••••">
