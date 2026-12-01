@@ -1869,6 +1869,27 @@ function printClose(c) {
 /* ====================================================================
  * 직원 · 설정
  * ================================================================== */
+/* 🔒 비밀번호 규칙 (2026-12-02) — 서버(Code.gs passwordPolicyProblem_)와 같은 규칙.
+   새로 정하거나 바꾼 비밀번호만: 영문 + 숫자 + 특수문자를 모두 넣은 4~40자.
+   이미 쓰고 있는 예전 비밀번호는 그대로 로그인된다. */
+var PASSWORD_SPECIAL_CHARS = '!@#$%^&*()_-+={}[];:\'",.<>/?\\|~`';
+function passwordPolicyProblem(pw) {
+  var raw = String(pw == null ? '' : pw).trim();
+  if (!raw) return '비밀번호를 넣어 주세요.';
+  if (raw.length < 4) return '비밀번호는 4자 이상으로 정해 주세요.';
+  if (raw.length > 40) return '비밀번호는 40자 이내로 정해 주세요.';
+  var hasLetter = false, hasDigit = false, hasSpecial = false;
+  for (var i = 0; i < raw.length; i++) {
+    var ch = raw.charAt(i);
+    if (/[A-Za-z]/.test(ch)) { hasLetter = true; continue; }
+    if (/[0-9]/.test(ch)) { hasDigit = true; continue; }
+    if (PASSWORD_SPECIAL_CHARS.indexOf(ch) >= 0) { hasSpecial = true; continue; }
+    return '비밀번호에는 영문·숫자·특수문자만 쓸 수 있습니다. (띄어쓰기·한글은 넣을 수 없습니다)';
+  }
+  if (!hasLetter || !hasDigit || !hasSpecial) return '비밀번호는 영문·숫자·특수문자를 모두 넣어 4자 이상으로 정해 주세요. (예: jbg1!)';
+  return '';
+}
+
 function openStaffModal() {
   api('liststaff', {}).then(function (res) {
     if (!res.ok) { toast(res.error || '직원 목록을 볼 수 없습니다.', 'err'); return; }
@@ -1881,7 +1902,7 @@ function openStaffModal() {
       + '<div style="border-top:1px solid #E7DDD1;padding-top:14px">'
       + '<div style="font-size:13px;font-weight:800;margin-bottom:10px">직원 추가</div>'
       + '<div class="field-row"><div class="field"><label>이름</label><input id="stName" placeholder="예: 김하나"></div>'
-      + '<div class="field"><label>비밀번호 (5자 이상)</label><input id="stPw" placeholder="예: 1234a*!"></div></div>'
+      + '<div class="field"><label>비밀번호 (영문+숫자+특수문자 4자 이상)</label><input id="stPw" placeholder="예: 1234a*!"></div></div>'
       + '<div class="field"><label>권한</label><select id="stRole"><option>직원</option><option>관리자</option></select></div>'
       + '<button class="btn primary" id="stAdd" style="width:100%;height:46px">+ 직원 추가</button></div>';
 
@@ -1892,6 +1913,8 @@ function openStaffModal() {
       var pw = m.root.querySelector('#stPw').value.trim();
       var role = m.root.querySelector('#stRole').value;
       if (!name || !pw) { toast('이름과 비밀번호를 넣어 주세요.', 'err'); return; }
+      var pwProblem = passwordPolicyProblem(pw);
+      if (pwProblem) { toast(pwProblem, 'err'); return; }
       api('savestaff', { staff: { name: name, password: pw, role: role } }).then(function (r) {
         if (!r.ok) { toast(r.error || '추가하지 못했습니다.', 'err'); return; }
         toast('직원을 추가했습니다 · ' + name, 'ok');
